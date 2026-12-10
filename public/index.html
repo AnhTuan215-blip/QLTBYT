@@ -4136,12 +4136,12 @@ function exportExcel(data, columns, filename) {
 function exportAssets() {
   exportExcel(state.assets, [
     {key:'code',label:'Mã Tài Sản'},{key:'name',label:'Tên Thiết Bị'},{key:'status',label:'Tình Trạng'},
-    {key:'department',label:'Khoa/Phòng'},{key:'model',label:'Model'},{key:'serial_number',label:'Serial'},
+    {key:'department',label:'Khoa/Phòng'},{key:'department_detail',label:'Chi Tiết Khoa'},{key:'model',label:'Model'},{key:'serial_number',label:'Serial'},
     {key:'manufacturer',label:'Hãng SX'},{key:'make',label:'Xuất xứ'},{key:'vendor',label:'Nhà Cung Cấp'},
-    {key:'warranty_status',label:'Bảo Hành'},
+    {key:'warranty_start_date',label:'BH Bắt Đầu'},{key:'warranty_period_months',label:'Thời Hạn BH (tháng)'},{key:'warranty_status',label:'Bảo Hành'},
     {key:'contract_date',label:'Ngày HĐ'},{key:'installation_date',label:'Ngày Lắp Đặt'},
     {key:'operation_date',label:'Ngày Vận Hành'},{key:'acceptance_date',label:'Ngày Nghiệm Thu'},
-    {key:'price',label:'Giá'}
+    {key:'price',label:'Giá'},{key:'drive_link',label:'Đường Link (Google Drive)'}
   ], 'tai-san.xlsx');
 }
 function exportMaintenance() {
@@ -4152,8 +4152,12 @@ function exportMaintenance() {
   ], 'bao-tri.xlsx');
 }
 function exportInspection() {
-  exportExcel(state.inspection, [
-    {key:'name',label:'Tên Thiết Bị'},{key:'status',label:'Tình Trạng'},{key:'department',label:'Khoa/Phòng'},
+  const rows = state.inspection.map(r => ({
+    ...r,
+    asset_code: getInspAssetCode(r)
+  }));
+  exportExcel(rows, [
+    {key:'asset_code',label:'Mã TS'},{key:'name',label:'Tên Thiết Bị'},{key:'status',label:'Tình Trạng'},{key:'department',label:'Khoa/Phòng'},
     {key:'department_detail',label:'Chi Tiết Khoa'},{key:'model',label:'Model'},{key:'serial_number',label:'Serial'},
     {key:'inspection_date',label:'Ngày KĐ'},{key:'next_deadline',label:'Hạn Kế Tiếp'}
   ], 'kiem-dinh.xlsx');
